@@ -1,0 +1,31 @@
+---
+import { slideSections } from "../data/slide-sections";
+import LineIcon from "./LineIcon.astro";
+---
+
+<nav aria-label="Navegação entre seções" class="fixed top-1/2 right-4 z-50 hidden -translate-y-1/2 sm:flex flex-col items-center gap-2.5 sm:right-7">
+  {
+    slideSections.map((section, index) => (
+      <button
+        type="button"
+        data-go-slide={index}
+        data-nav-dot
+        title={section.dotTitle}
+        aria-label={section.dotTitle}
+        class="nav-dot relative size-2.5 rounded-full bg-slate-400/50 before:absolute before:-inset-2 before:content-[''] hover:bg-ocean-600"
+      />
+    ))
+  }
+</nav>
+
+<!-- Aparece fora do início (data-visible ligado pelo carrossel). -->
+<button
+  type="button"
+  data-go-slide="0"
+  data-back-home
+  tabindex="-1"
+  class="pointer-events-none fixed bottom-5 left-5 z-50 flex min-h-11 translate-y-4 items-center gap-2 rounded-full border border-slate-200/80 bg-white/95 px-4 py-2.5 text-xs font-semibold text-slate-800 opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 hover:text-ocean-700 data-[visible]:pointer-events-auto data-[visible]:translate-y-0 data-[visible]:opacity-100 sm:bottom-8 sm:left-10 sm:text-sm"
+>
+  <LineIcon name="arrow-up" class="size-4 text-ocean-600" />
+  <span>Voltar ao início</span>
+</button>

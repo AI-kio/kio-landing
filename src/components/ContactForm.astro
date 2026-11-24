@@ -1,0 +1,53 @@
+---
+import { brandProfile } from "../config/brand";
+import { contactHref } from "../config/contact-href";
+import { normalizeBrazilianPhone } from "../lib/whatsapp-link";
+import LineIcon from "./LineIcon.astro";
+
+// Sem back-end: enviar abre o WhatsApp com a mensagem pronta (scripts/contact-form.ts).
+// Em dev sem telefone, o destino é "pendente" e o formulário não tem para onde ir.
+const contactPhoneDigits: string = contactHref.startsWith("https://")
+  ? normalizeBrazilianPhone(brandProfile.contactPhone)
+  : "";
+const fieldClass =
+  "w-full rounded-xl border border-slate-200 bg-sand-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-500 transition-colors focus:border-ocean-600 focus:bg-white focus:outline-none";
+const labelClass = "mb-1.5 block text-xs font-semibold tracking-wider text-slate-600 uppercase";
+---
+
+<div class="glass-card rounded-3xl bg-white p-7 sm:p-9">
+  {/* method="post": se o script falhar, o envio padrão não põe nome e tarefa na URL (e nos logs). */}
+  <form method="post" data-contact-form data-contact-phone={contactPhoneDigits} class="flex flex-col gap-4">
+    <div>
+      <label for="contato-nome" class={labelClass}>Seu nome</label>
+      <input id="contato-nome" name="name" type="text" required autocomplete="name" placeholder="Ex.: Mariana Silva" class={fieldClass} />
+    </div>
+    <div>
+      <label for="contato-empresa" class={labelClass}>Empresa ou segmento</label>
+      <input id="contato-empresa" name="company" type="text" autocomplete="organization" placeholder="Ex.: Clínica odontológica" class={fieldClass} />
+    </div>
+    <div>
+      <label for="contato-tarefa" class={labelClass}>Qual tarefa você gostaria de delegar?</label>
+      <textarea
+        id="contato-tarefa"
+        name="task"
+        rows="3"
+        required
+        data-own-scroll
+        placeholder="Ex.: Demoro muito respondendo orçamentos e organizando planilhas..."
+        class={`${fieldClass} resize-none`}
+      ></textarea>
+    </div>
+    <button
+      type="submit"
+      class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ocean-700 py-3.5 font-semibold text-white shadow-md shadow-ocean-700/20 transition-all hover:bg-ocean-900 active:scale-[0.99]"
+    >
+      <span>Pedir diagnóstico sem custo</span>
+      <LineIcon name="send" class="size-4" />
+    </button>
+    <p class="text-center text-xs text-slate-600">Ao enviar, a conversa abre no WhatsApp com a sua mensagem pronta.</p>
+  </form>
+</div>
+
+<script>
+  import "../scripts/contact-form";
+</script>

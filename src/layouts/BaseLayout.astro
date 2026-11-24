@@ -1,0 +1,60 @@
+---
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/silkscreen/400.css";
+import "@fontsource/silkscreen/700.css";
+import "../styles/global.css";
+import { brandProfile } from "../config/brand";
+import { resolveSiteOrigin } from "../lib/site-origin";
+
+interface Props {
+  pageTitle: string;
+  pageDescription: string;
+}
+
+const { pageTitle, pageDescription } = Astro.props;
+// Sem domínio próprio, a Vercel informa o endereço de produção durante o build.
+const siteOrigin: string = resolveSiteOrigin(
+  brandProfile.siteUrl,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+);
+const canonicalUrl: string | null =
+  siteOrigin === "" ? null : new URL(Astro.url.pathname, siteOrigin).href;
+// Conversas e redes só mostram a prévia com endereço completo da imagem.
+const previewImageUrl: string = `${siteOrigin}/og-image.png`;
+const previewImageAlt: string = `${brandProfile.displayName}: enquanto você descansa, a gente faz por você.`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="theme-color" content="#FAF6EE" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={brandProfile.displayName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={previewImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={previewImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:px-4 focus:py-3 focus:text-slate-900"
+    >
+      Pular para o conteúdo
+    </a>
+    <slot />
+  </body>
+</html>

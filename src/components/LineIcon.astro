@@ -1,0 +1,37 @@
+---
+// Ícones de traço no estilo do Lucide, desenhados aqui para não depender de
+// script externo em "@latest" (o template carregava do unpkg a cada visita).
+export type LineIconName =
+  | "agent" | "document" | "system" | "arrow-up" | "arrow-up-right" | "chevron-down" | "check" | "send";
+
+interface Props {
+  name: LineIconName;
+  class?: string;
+}
+
+const { name, class: className = "size-5" } = Astro.props;
+const iconPaths: Record<LineIconName, string[]> = {
+  agent: ["M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z", "M8 10h.01", "M12 10h.01", "M16 10h.01"],
+  document: ["M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z", "M14 2v6h6", "M8 13h8", "M8 17h5"],
+  system: ["M3 3h7v9H3z", "M14 3h7v5h-7z", "M14 12h7v9h-7z", "M3 16h7v5H3z"],
+  "arrow-up": ["M12 19V5", "M5 12l7-7 7 7"],
+  "arrow-up-right": ["M7 17L17 7", "M7 7h10v10"],
+  "chevron-down": ["M6 9l6 6 6-6"],
+  check: ["M20 6L9 17l-5-5"],
+  send: ["M22 2L11 13", "M22 2l-7 20-4-9-9-4z"],
+};
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {iconPaths[name].map((path) => <path d={path} />)}
+</svg>

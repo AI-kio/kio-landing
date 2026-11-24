@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Paleta e fontes do template aprovado em 2026-11-24 (praia em pixel art).
+   Texto azul usa ocean-700 e não ocean-600: o 600 dá 4,1:1 sobre branco,
+   abaixo do mínimo de 4,5:1; pelo mesmo motivo os botões usam ocean-700. */
+@theme {
+  --color-sand-50: #fdfbf7;
+  --color-sand-100: #faf6ee;
+  --color-sand-200: #f2e8d5;
+  --color-sand-300: #e5d1ad;
+  --color-ocean-50: #f0f9ff;
+  --color-ocean-100: #e0f2fe;
+  --color-ocean-400: #38bdf8;
+  --color-ocean-500: #0ea5e9;
+  --color-ocean-600: #0284c7;
+  --color-ocean-700: #0369a1;
+  --color-ocean-900: #0c4a6e;
+
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-pixel: "Silkscreen", ui-monospace, monospace;
+
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  /* O carrossel controla a rolagem: a página em si nunca rola. */
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--color-sand-100);
+    color: var(--color-slate-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  ::selection {
+    background-color: var(--color-ocean-700);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ocean-700);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .carousel-track {
+    width: 100%;
+    height: 100%;
+    transition: transform 850ms var(--ease-glide);
+    will-change: transform;
+  }
+
+  .carousel-slide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* "safe": conteúdo mais alto que a tela começa no topo em vez de ser cortado. */
+    justify-content: safe center;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .carousel-slide::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .carousel-slide::-webkit-scrollbar-thumb {
+    background: rgb(14 165 233 / 0.25);
+    border-radius: 999px;
+  }
+
+  .pixel-canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .glass-card {
+    background: rgb(255 255 255 / 0.82);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    box-shadow: 0 10px 30px -10px rgb(12 74 110 / 0.08);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-dot {
+    transition:
+      height 350ms var(--ease-glide),
+      background-color 350ms var(--ease-glide);
+  }
+
+  .nav-dot[aria-current="true"] {
+    height: 28px;
+    background-color: var(--color-ocean-600);
+  }
+
+  .float-slow {
+    animation: float-slow 3.5s ease-in-out infinite;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track,
+  .nav-dot {
+    transition: none;
+  }
+
+  .float-slow {
+    animation: none;
+  }
+}

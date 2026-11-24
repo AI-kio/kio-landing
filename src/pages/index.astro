@@ -1,0 +1,31 @@
+---
+import AboutSlide from "../components/AboutSlide.astro";
+import ContactSlide from "../components/ContactSlide.astro";
+import HeroSlide from "../components/HeroSlide.astro";
+import LabSlide from "../components/LabSlide.astro";
+import ServicesSlide from "../components/ServicesSlide.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SlideNavigation from "../components/SlideNavigation.astro";
+import { brandProfile } from "../config/brand";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  pageTitle={`${brandProfile.displayName} | Enquanto você descansa, a gente faz por você.`}
+  pageDescription="Soluções com inteligência artificial sob medida para pequenas e médias empresas: agentes, leitura de documentos e sistemas com IA, com escopo, prazo e preço fechados antes de começar."
+>
+  <SiteHeader />
+  <SlideNavigation />
+  <!-- A ordem dos slides segue src/data/slide-sections.ts. -->
+  <main id="conteudo" data-carousel-track class="carousel-track">
+    <HeroSlide />
+    <ServicesSlide />
+    <LabSlide />
+    <AboutSlide />
+    <ContactSlide />
+  </main>
+</BaseLayout>
+
+<script>
+  import "../scripts/slide-carousel";
+</script>

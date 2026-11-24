@@ -1,0 +1,40 @@
+---
+import LineIcon from "./LineIcon.astro";
+---
+
+<section id="inicio" data-slide aria-label="Início" class="carousel-slide bg-[#EBF5FB]">
+  <!-- Praia em pixel art (scripts/beach-scene.ts): coqueiro à esquerda, mar à direita. -->
+  <canvas data-beach-canvas aria-hidden="true" class="pixel-canvas absolute inset-0 z-0 h-full w-full"></canvas>
+
+  <div class="pointer-events-none relative z-10 mx-auto flex h-full w-full max-w-6xl flex-col justify-between px-6 py-24 sm:px-12 sm:py-28">
+    <div></div>
+
+    <!-- No celular o título cai sobre o coqueiro: o fundo claro garante a leitura. -->
+    <div class="flex w-full flex-col items-start rounded-3xl bg-white/70 p-5 text-left backdrop-blur-sm md:ml-auto md:w-3/5 md:items-end md:bg-transparent md:p-0 md:text-right md:backdrop-blur-none lg:w-1/2">
+      <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white bg-white/85 px-3.5 py-1.5 shadow-sm backdrop-blur-md">
+        <span class="font-pixel text-xs font-bold tracking-widest text-ocean-700">KIO</span>
+        <span aria-hidden="true" class="size-1 rounded-full bg-slate-300"></span>
+        <span class="text-xs font-medium text-slate-600">IA para pequenas e médias empresas</span>
+      </p>
+      <h1 class="font-display text-4xl leading-[1.12] font-bold tracking-tight text-slate-900 drop-shadow-[0_2px_12px_rgba(255,255,255,0.9)] sm:text-5xl lg:text-6xl">
+        Enquanto você descansa,{" "}<br class="hidden sm:inline" />
+        <span class="text-ocean-700">a gente faz por você.</span>
+      </h1>
+    </div>
+
+    <div class="pointer-events-auto flex w-full justify-center">
+      <button
+        type="button"
+        data-go-slide="1"
+        class="float-slow flex flex-col items-center gap-1.5 rounded-full border border-white/80 bg-white/75 px-5 py-2 text-slate-700 shadow-sm backdrop-blur-md transition-colors hover:text-ocean-700"
+      >
+        <span class="text-xs font-semibold tracking-wide">Role para explorar</span>
+        <LineIcon name="chevron-down" class="size-4 text-ocean-700" />
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../scripts/beach-scene";
+</script>

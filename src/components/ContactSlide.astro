@@ -1,0 +1,77 @@
+---
+import { brandProfile } from "../config/brand";
+import { contactHref } from "../config/contact-href";
+import { faqEntries } from "../data/site-faq";
+import ContactForm from "./ContactForm.astro";
+import LineIcon from "./LineIcon.astro";
+
+const promises: string[] = [
+  "Conversa direta com quem constrói, sem vendedor insistente.",
+  "Escopo, prazo e preço fechados por escrito antes de começar.",
+];
+const currentYear: number = new Date().getFullYear();
+---
+
+<section id="contato" data-slide aria-labelledby="contato-titulo" class="carousel-slide bg-gradient-to-b from-ocean-50 to-sand-100 px-6 sm:px-12">
+  <div class="mx-auto w-full max-w-5xl py-24">
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <p class="inline-block rounded-full bg-amber-100 px-3 py-1 font-pixel text-xs tracking-widest text-amber-800 uppercase">
+          04 // Vamos conversar
+        </p>
+        <h2 id="contato-titulo" class="mt-4 font-display text-3xl leading-tight font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+          Vamos colocar sua operação no piloto automático?
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+          Conte qual tarefa mais consome o seu dia. A primeira conversa é sem custo, e mostramos onde a IA pode assumir o leme.
+        </p>
+        <ul role="list" class="mt-8 flex flex-col gap-3 text-sm text-slate-600">
+          {
+            promises.map((promise) => (
+              <li class="flex items-center gap-3">
+                <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-ocean-700 shadow-sm">
+                  <LineIcon name="check" class="size-4" />
+                </span>
+                <span>{promise}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-8 flex flex-col divide-y divide-slate-200/70 rounded-2xl bg-white/70">
+          {
+            faqEntries.map((entry) => (
+              <details class="group px-4 py-3">
+                <summary class="flex min-h-8 cursor-pointer list-none items-center justify-between text-sm font-semibold text-slate-800">
+                  {entry.question}
+                  <span aria-hidden="true" class="text-ocean-700 transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p class="mt-2 text-sm text-slate-600">{entry.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <ContactForm />
+      </div>
+    </div>
+
+    <footer class="mt-10 flex flex-col items-center justify-between gap-2 border-t border-slate-200/60 pt-4 text-xs text-slate-600 sm:flex-row">
+      <p class="flex items-center gap-2">
+        <span class="font-display font-bold text-slate-800">{brandProfile.displayName}</span>
+        <span>· Inteligência artificial para PMEs</span>
+      </p>
+      <p class="flex flex-wrap items-center gap-x-4">
+        <a href={contactHref} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-ocean-700">
+          WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+        {brandProfile.contactEmail && (
+          <a href={`mailto:${brandProfile.contactEmail}`} class="underline underline-offset-4 hover:text-ocean-700">{brandProfile.contactEmail}</a>
+        )}
+        <span>© {currentYear} {brandProfile.displayName}</span>
+      </p>
+    </footer>
+  </div>
+</section>

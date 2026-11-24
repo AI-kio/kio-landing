@@ -1,0 +1,50 @@
+---
+import { brandProfile } from "../config/brand";
+import { workSteps, type WorkStep } from "../data/work-steps";
+
+const stepTitleClass: Record<WorkStep["tone"], string> = {
+  ocean: "text-ocean-700",
+  sand: "text-amber-800",
+  amber: "text-amber-700",
+};
+---
+
+<section id="sobre" data-slide aria-labelledby="sobre-titulo" class="carousel-slide bg-sand-100 px-6 sm:px-12">
+  <div class="mx-auto w-full max-w-5xl py-24">
+    <div class="glass-card relative overflow-hidden rounded-[2rem] bg-white/90 p-8 sm:p-12 lg:p-14">
+      <div aria-hidden="true" class="pointer-events-none absolute -top-16 -right-16 size-64 rounded-full bg-ocean-100/60 blur-2xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-16 -left-16 size-64 rounded-full bg-amber-100/60 blur-2xl"></div>
+
+      <div class="relative z-10">
+        <p class="inline-block rounded-full bg-ocean-50 px-3 py-1 font-pixel text-xs tracking-widest text-ocean-700 uppercase">
+          03 // Sobre a KIO
+        </p>
+        <h2 id="sobre-titulo" class="mt-5 font-display text-3xl leading-tight font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+          Empreender não deveria significar trabalhar 14 horas por dia.
+        </h2>
+        <div class="mt-6 flex flex-col gap-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p>
+            A <strong class="text-slate-900">KIO</strong> leva inteligência artificial para pequenas e médias empresas.
+            Grandes empresas têm times inteiros de tecnologia; o dono de uma PME muitas vezes é o vendedor, o
+            financeiro e o suporte ao mesmo tempo.
+          </p>
+          <p>
+            Quem constrói é o {brandProfile.ownerFirstName}, desenvolvedor com experiência em um dos maiores bancos do
+            Brasil, onde erro custa caro e prazo é levado a sério, e pós-graduando em inteligência artificial.
+          </p>
+        </div>
+
+        <ol role="list" aria-label="Como trabalhamos" class="mt-10 grid grid-cols-1 gap-6 border-t border-slate-200/70 pt-8 sm:grid-cols-3">
+          {
+            workSteps.map((step) => (
+              <li>
+                <p class={`mb-1.5 font-pixel text-sm uppercase ${stepTitleClass[step.tone]}`}>{step.title}</p>
+                <p class="text-sm text-slate-600">{step.detail}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
