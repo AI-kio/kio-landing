@@ -16,20 +16,12 @@ O formulário de contato não tem back-end: enviar abre o WhatsApp com a mensage
 
 ## Chat ao vivo no Laboratório
 
-O projeto "Assistente de atendimento com IA" do Laboratório tem um chat ao vivo com o assistente da Kio: o bot de `projetos/whatsapp-bot` no tenant `demo`, que responde só com base em `knowledge/demo`. O componente é `src/components/AgentChat.astro`.
+O projeto "Assistente de atendimento com IA" do Laboratório tem um chat ao vivo com o assistente da Kio. O assistente (base de conhecimento, bot local e widget) é o repo [AI-kio/kio-chat](https://github.com/AI-kio/kio-chat); o motor é o zapbot no tenant `demo`. Aqui ficam só a casca (`src/components/AgentChat.astro`, que liga as cores do tema) e a cópia do widget em `public/kio-chat/`.
 
 Não aponte para o bot da Clínica Aurora (`clinica-demo`): ele é o piloto de agendamento e responde com a identidade da clínica.
 
-- Em `npm run dev`, o chat fala com `http://localhost:8001/web/chat`. Para subir esse bot, em `projetos/whatsapp-bot`:
-
-  ```bash
-  docker compose run -d --name zapbot-kio -p 127.0.0.1:8001:8000 \
-    -e TENANT_ID=demo -e PERSONA_FILE=knowledge/demo/persona.md \
-    -e CHAT_PROVIDER=claude -e CLAUDE_MODEL=claude-haiku-5-5 \
-    -e AGENDA_TOOLS_ENABLED=false -e DEV_CHAT_ENABLED=true -e PANEL_BASE_URL= api
-  ```
-
-  Depois de mudar `knowledge/demo`, reingira: `docker compose run --rm -e TENANT_ID=demo api zapbot-ingest knowledge/demo`.
+- Em `npm run dev`, o chat fala com `http://localhost:8001/web/chat`. Para subir esse bot: `make bot` no `kio-chat` (detalhes no README de lá).
+- Para atualizar o widget: `make sync-landing` no `kio-chat` e commite `public/kio-chat/` aqui. Não edite esses arquivos à mão: o cabeçalho do `.js` diz de qual commit vieram.
 - Ao ligar o chat publicado, inclua a origem do bot em `connect-src` da CSP em `vercel.json` (ex.: `connect-src 'self' https://bot.seudominio.com.br`); sem isso o navegador bloqueia as mensagens.
 - No site publicado, o chat só aparece com `demoChatApiUrl` preenchido em `src/config/brand.ts` e o domínio da página liberado em `WEB_CHAT_ALLOWED_ORIGINS` do bot. Vazio, o projeto aparece como "Projeto demonstrativo", sem chat.
 

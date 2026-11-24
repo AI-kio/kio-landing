@@ -1,0 +1,179 @@
+/*
+ * Widget do assistente da Kio. A página escolhe as cores pelas variáveis --kio-chat-*;
+ * os valores abaixo são o padrão quando a página não define nada.
+ * Arquivo separado (e não <style> injetado) porque a CSP das páginas aceita estilo só de 'self'.
+ */
+.kio-chat {
+  --kio-chat-accent: #2f5bff;
+  --kio-chat-accent-strong: #0e1b4d;
+  --kio-chat-accent-soft: #8aa4ff;
+  --kio-chat-surface: #f8fafc;
+  --kio-chat-field: #ffffff;
+  --kio-chat-border: #e2e8f0;
+  --kio-chat-text: #1e293b;
+  --kio-chat-muted: #64748b;
+  --kio-chat-notice-bg: #fffbeb;
+  --kio-chat-notice-text: #78350f;
+  --kio-chat-height: clamp(260px, 36svh, 360px);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  color: var(--kio-chat-text);
+}
+
+.kio-chat__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.kio-chat__suggestion {
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--kio-chat-border);
+  border-radius: 999px;
+  background: var(--kio-chat-surface);
+  color: var(--kio-chat-text);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.kio-chat__suggestion:hover {
+  border-color: var(--kio-chat-accent-soft);
+  color: var(--kio-chat-accent);
+}
+
+.kio-chat__panel {
+  display: flex;
+  flex-direction: column;
+  height: var(--kio-chat-height);
+  overflow: hidden;
+  border: 1px solid var(--kio-chat-border);
+  border-radius: 1rem;
+  background: var(--kio-chat-surface);
+}
+
+.kio-chat__messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.kio-chat__bubble {
+  max-width: 85%;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.kio-chat__bubble--bot {
+  align-self: flex-start;
+  background: var(--kio-chat-field);
+  color: var(--kio-chat-text);
+}
+
+.kio-chat__bubble--visitor {
+  align-self: flex-end;
+  background: var(--kio-chat-accent);
+  color: #fff;
+}
+
+.kio-chat__bubble--notice {
+  align-self: stretch;
+  max-width: none;
+  background: var(--kio-chat-notice-bg);
+  color: var(--kio-chat-notice-text);
+  font-size: 0.8rem;
+}
+
+.kio-chat__bubble--typing {
+  color: var(--kio-chat-muted);
+  font-style: italic;
+}
+
+.kio-chat__form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem;
+  border-top: 1px solid var(--kio-chat-border);
+  background: var(--kio-chat-field);
+}
+
+.kio-chat__input {
+  flex: 1;
+  min-height: 2.75rem;
+  max-height: 7rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--kio-chat-border);
+  border-radius: 0.75rem;
+  background: var(--kio-chat-surface);
+  color: var(--kio-chat-text);
+  font: inherit;
+  font-size: 0.875rem;
+  resize: none;
+}
+
+.kio-chat__input::placeholder {
+  color: var(--kio-chat-muted);
+}
+
+.kio-chat__input:focus {
+  border-color: var(--kio-chat-accent);
+  background: var(--kio-chat-field);
+  outline: none;
+}
+
+.kio-chat__send {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--kio-chat-accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.kio-chat__send:hover {
+  background: var(--kio-chat-accent-strong);
+}
+
+.kio-chat__send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.kio-chat__send svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.kio-chat__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
