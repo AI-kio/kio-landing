@@ -1,106 +1,29 @@
 ---
 interface Props {
-  /** Rota `/web/chat` do bot da Kio (tenant `demo`). */
+  /** Rota `/web/chat` do assistente da Kio (tenant `demo`). */
   chatUrl: string;
 }
 
 const { chatUrl } = Astro.props;
-// A última pergunta é de propósito fora do negócio: mostra o agente recusando.
-const suggestedQuestions: string[] = [
-  "O que a KIO faz?",
-  "Quanto custa um projeto?",
-  "Quanto tempo leva?",
-  "Qual a previsão do tempo amanhã?",
-];
+// O widget vem de AI-kio/kio-chat, copiado para public/kio-chat/ (`make sync-landing` lá).
+// Cópia local, e não CDN, porque a CSP do vercel.json só aceita script e estilo de 'self'.
 ---
 
-<div data-demo-chat data-chat-url={chatUrl} class="mt-6 flex flex-col gap-3">
-  <div class="flex flex-wrap gap-2" aria-label="Perguntas sugeridas">
-    {
-      suggestedQuestions.map((question) => (
-        <button
-          type="button"
-          data-chat-suggestion={question}
-          class="min-h-10 rounded-full border border-sand-200 bg-sand-50 px-3.5 text-xs font-semibold text-slate-700 transition-colors hover:border-ocean-400 hover:text-ocean-700"
-        >
-          {question}
-        </button>
-      ))
-    }
-  </div>
-
-  <div class="chat-panel flex flex-col overflow-hidden rounded-2xl border border-sand-200/70 bg-sand-50">
-    {/* data-own-scroll: o carrossel deixa a roda e o dedo rolarem as mensagens. */}
-    <div data-chat-messages data-own-scroll aria-live="polite" class="flex flex-1 flex-col gap-2 overflow-y-auto px-4 py-4">
-      <p class="chat-bubble chat-bubble--bot">
-        Oi! Sou o assistente da KIO. Pergunte sobre os nossos serviços, prazos ou como funciona um projeto.
-      </p>
-    </div>
-    <form data-chat-form class="flex items-end gap-2 border-t border-sand-200/70 bg-white p-3">
-      <label for="demo-chat-input" class="sr-only">Sua mensagem para o assistente da KIO</label>
-      <textarea
-        id="demo-chat-input"
-        data-chat-input
-        data-own-scroll
-        rows="1"
-        maxlength="1000"
-        placeholder="Escreva sua pergunta"
-        class="max-h-28 min-h-11 flex-1 resize-none rounded-xl border border-slate-200 bg-sand-50 px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-ocean-600 focus:bg-white focus:outline-none"
-      ></textarea>
-      <button
-        type="submit"
-        data-chat-send
-        aria-label="Enviar mensagem"
-        class="grid size-11 shrink-0 place-items-center rounded-full bg-ocean-700 text-white transition-colors hover:bg-ocean-900 disabled:opacity-50"
-      >
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"></path></svg>
-      </button>
-    </form>
-  </div>
-</div>
+<link rel="stylesheet" href="/kio-chat/kio-chat.css" />
+<div data-kio-chat data-chat-url={chatUrl} class="lab-chat"></div>
+<script is:inline src="/kio-chat/kio-chat.js" defer></script>
 
 <style>
-  .chat-panel {
-    height: clamp(260px, 36svh, 360px);
-  }
-
-  /* :global porque os balões novos são criados pelo script, fora do escopo do Astro. */
-  .chat-panel :global(.chat-bubble) {
-    max-width: 85%;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.9rem;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    line-height: 1.45;
-    font-size: 0.9rem;
-  }
-
-  .chat-panel :global(.chat-bubble--bot) {
-    align-self: flex-start;
-    background-color: #fff;
-    color: var(--color-slate-800);
-  }
-
-  .chat-panel :global(.chat-bubble--visitor) {
-    align-self: flex-end;
-    background-color: var(--color-ocean-700);
-    color: #fff;
-  }
-
-  .chat-panel :global(.chat-bubble--notice) {
-    align-self: stretch;
-    max-width: none;
-    background-color: var(--color-amber-50);
-    color: var(--color-amber-900);
-    font-size: 0.8rem;
-  }
-
-  .chat-panel :global(.chat-bubble--typing) {
-    color: var(--color-slate-500);
-    font-style: italic;
+  /* Cores do widget no tema da praia; os nomes das variáveis estão em kio-chat/widget/src/widget.css. */
+  .lab-chat {
+    --kio-chat-accent: var(--color-ocean-700);
+    --kio-chat-accent-strong: var(--color-ocean-900);
+    --kio-chat-accent-soft: var(--color-ocean-400);
+    --kio-chat-surface: var(--color-sand-50);
+    --kio-chat-border: var(--color-sand-200);
+    --kio-chat-text: var(--color-slate-800);
+    --kio-chat-muted: var(--color-slate-500);
+    --kio-chat-notice-bg: var(--color-amber-50);
+    --kio-chat-notice-text: var(--color-amber-900);
   }
 </style>
-
-<script>
-  import "../scripts/agent-demo-chat";
-</script>
