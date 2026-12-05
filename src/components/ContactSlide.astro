@@ -2,6 +2,7 @@
 import { brandProfile } from "../config/brand";
 import { contactHref } from "../config/contact-href";
 import { faqEntries } from "../data/site-faq";
+import CompanyIdentity from "./CompanyIdentity.astro";
 import ContactForm from "./ContactForm.astro";
 import LineIcon from "./LineIcon.astro";
 
@@ -58,7 +59,7 @@ const currentYear: number = new Date().getFullYear();
       </div>
     </div>
 
-    <footer class="mt-10 flex flex-col items-center justify-between gap-2 border-t border-slate-200/60 pt-4 text-xs text-slate-600 sm:flex-row">
+    <footer class="mt-10 flex flex-col items-center justify-between gap-2 border-t border-slate-200/60 pt-4 text-xs text-slate-600 sm:flex-row sm:flex-wrap">
       <p class="flex items-center gap-2">
         <span class="font-display font-bold text-slate-800">{brandProfile.displayName}</span>
         <span>· Inteligência artificial para PMEs</span>
@@ -72,6 +73,7 @@ const currentYear: number = new Date().getFullYear();
         )}
         <span>© {currentYear} {brandProfile.displayName}</span>
       </p>
+      <CompanyIdentity />
     </footer>
   </div>
 </section>

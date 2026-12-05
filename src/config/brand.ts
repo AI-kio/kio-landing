@@ -1,3 +1,13 @@
+/** Identificação jurídica exibida no rodapé, igual ao cartão CNPJ. */
+export interface LegalEntity {
+  /** Razão social, sem abreviar. */
+  registeredName: string;
+  /** Com pontuação: "00.000.000/0000-00". */
+  cnpj: string;
+  /** Endereço da sede em uma linha. */
+  registeredAddress: string;
+}
+
 /** Dados da marca e contatos. As cores ficam em src/styles/global.css (@theme). */
 export interface BrandProfile {
   /** Nome exibido no cabeçalho, no título da aba e no rodapé. */
@@ -17,6 +27,8 @@ export interface BrandProfile {
   contactEmail: string;
   /** Opcional. Ex.: "https://seudominio.com.br". Vazio omite canonical e og:url. */
   siteUrl: string;
+  /** Empresa responsável pelo site. */
+  legalEntity: LegalEntity;
 }
 
 export const brandProfile: BrandProfile = {
@@ -31,5 +43,13 @@ export const brandProfile: BrandProfile = {
   // Preencher quando o bot estiver na VPS (rota /web/chat liberada para o domínio da LP).
   demoChatApiUrl: "",
   contactEmail: "",
-  siteUrl: "",
+  siteUrl: "https://kiotechnology.com.br",
+  // A Meta rejeitou a verificação da empresa em 2026-12-04; o site só mostrava a
+  // marca, sem nada que o ligasse ao CNPJ. Manter igual ao cadastro da Receita.
+  legalEntity: {
+    registeredName: "W CHIDA DE OLIVEIRA",
+    cnpj: "68.743.744/0001-30",
+    registeredAddress:
+      "Av. Vereador Dário Marsíglia, 402, Edif. Gomes, Andar 2, Sala 3, Tabuleiro do Martins, Maceió/AL, CEP 57081-015",
+  },
 };

@@ -1,0 +1,10 @@
+---
+import { brandProfile } from "../config/brand";
+
+const { registeredName, cnpj, registeredAddress } = brandProfile.legalEntity;
+---
+
+<address class="w-full text-center not-italic sm:text-left">
+  <p>{registeredName} · CNPJ {cnpj} · Telefone {brandProfile.contactPhone}</p>
+  <p>{registeredAddress}</p>
+</address>
