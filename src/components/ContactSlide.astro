@@ -3,6 +3,7 @@ import { brandProfile } from "../config/brand";
 import { contactHref } from "../config/contact-href";
 import { faqEntries } from "../data/site-faq";
 import CompanyIdentity from "./CompanyIdentity.astro";
+import LegalLinks from "./LegalLinks.astro";
 import ContactForm from "./ContactForm.astro";
 import LineIcon from "./LineIcon.astro";
 
@@ -73,6 +74,7 @@ const currentYear: number = new Date().getFullYear();
         )}
         <span>© {currentYear} {brandProfile.displayName}</span>
       </p>
+      <LegalLinks />
       <CompanyIdentity />
     </footer>
   </div>

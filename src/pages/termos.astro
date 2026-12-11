@@ -1,0 +1,50 @@
+---
+import { brandProfile } from "../config/brand";
+import LegalPageLayout from "../layouts/LegalPageLayout.astro";
+
+const { registeredName, cnpj } = brandProfile.legalEntity;
+const brand: string = brandProfile.displayName;
+const email: string = brandProfile.contactEmail;
+---
+
+<LegalPageLayout
+  heading="Termos de Serviço"
+  pageDescription={`Termos de uso do Vau, o assistente de agendamento no WhatsApp da ${brand}, para clínicas e consultórios.`}
+>
+  <h2>O serviço</h2>
+  <p>
+    A {brand} ({registeredName}, CNPJ {cnpj}) oferece o Vau, um assistente de agendamento no WhatsApp para clínicas e
+    consultórios. O Vau conversa com os pacientes e clientes da clínica para marcar, remarcar e confirmar horários, usando
+    o número de WhatsApp da clínica.
+  </p>
+
+  <h2>Responsabilidades da clínica</h2>
+  <ul>
+    <li>Fornecer e manter corretas as informações que o Vau usa, como serviços, horários e orientações.</li>
+    <li>Ter a base legal e, quando necessário, o consentimento dos seus pacientes e clientes para ser atendidos pelo Vau.</li>
+    <li>Usar o WhatsApp de acordo com as políticas do WhatsApp e da Meta.</li>
+  </ul>
+
+  <h2>Privacidade</h2>
+  <p>
+    A clínica é a controladora dos dados e a {brand} é operadora. Os detalhes estão na
+    <a href="/privacidade">Política de Privacidade</a>.
+  </p>
+
+  <h2>Sem fidelidade</h2>
+  <p>Não há prazo mínimo de contratação. A clínica pode cancelar o serviço a qualquer momento.</p>
+
+  <h2>Limitação de responsabilidade</h2>
+  <p>
+    O Vau é feito para agendamento e não substitui a orientação de um profissional de saúde. O serviço depende de
+    terceiros, como o WhatsApp e os provedores de inteligência artificial e de hospedagem, e pode ter falhas ou ficar
+    indisponível. Na medida permitida pela lei, a {brand} não responde por indisponibilidade desses terceiros nem por
+    danos indiretos decorrentes do uso do serviço.
+  </p>
+
+  <h2>Lei e foro</h2>
+  <p>
+    Estes termos seguem as leis brasileiras. Fica eleito o foro da comarca da sede de {registeredName} para resolver
+    qualquer questão sobre eles. Dúvidas: <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+</LegalPageLayout>

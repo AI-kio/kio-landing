@@ -1,0 +1,40 @@
+---
+import { brandProfile } from "../config/brand";
+import LegalPageLayout from "../layouts/LegalPageLayout.astro";
+
+const brand: string = brandProfile.displayName;
+const email: string = brandProfile.contactEmail;
+---
+
+<LegalPageLayout
+  heading="Exclusão de dados"
+  pageDescription={`Como pedir à ${brand} a exclusão dos seus dados tratados pelo Vau, o assistente de agendamento no WhatsApp.`}
+>
+  <h2>Como pedir</h2>
+  <p>Você pode pedir a exclusão dos seus dados de duas formas:</p>
+  <ul>
+    <li>
+      Por e-mail para <a href={`mailto:${email}`}>{email}</a>, com o assunto "Exclusão de dados", informando o número de
+      telefone que você usou no WhatsApp e o nome da clínica com quem conversou.
+    </li>
+    <li>Pela clínica com quem você conversou, que faz o pedido à {brand} em seu nome.</li>
+  </ul>
+
+  <h2>O que é apagado</h2>
+  <p>
+    Apagamos dos sistemas da {brand} o seu nome, o seu telefone, o texto das suas conversas com o Vau e os agendamentos
+    ligados a esse telefone.
+  </p>
+  <p>
+    As mensagens que ficam no seu próprio WhatsApp e os dados que a Meta guarda seguem as regras do WhatsApp, e não são
+    apagados por este pedido.
+  </p>
+
+  <h2>Prazo e confirmação</h2>
+  <p>
+    A exclusão é feita em até 15 dias a partir do pedido. Quando terminar, enviamos a confirmação para quem fez o pedido:
+    para você, pelo e-mail, ou para a clínica.
+  </p>
+
+  <p>Mais detalhes sobre como tratamos os dados estão na <a href="/privacidade">Política de Privacidade</a>.</p>
+</LegalPageLayout>

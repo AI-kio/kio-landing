@@ -21,3 +21,7 @@ test("o site identifica a empresa com razão social e endereço", () => {
   assert.notEqual(brandProfile.legalEntity.registeredName, "");
   assert.match(brandProfile.legalEntity.registeredAddress, /CEP \d{5}-\d{3}$/);
 });
+
+test("as páginas legais têm um e-mail de contato preenchido", () => {
+  assert.match(brandProfile.contactEmail, /^[^@\s]+@[^@\s]+\.[a-z]+$/);
+});

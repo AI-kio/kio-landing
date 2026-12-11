@@ -1,0 +1,11 @@
+---
+import { legalPageLinks } from "../data/legal-pages";
+---
+
+<nav aria-label="Documentos legais" class="flex flex-wrap items-center gap-x-4">
+  {
+    legalPageLinks.map((link) => (
+      <a href={link.path} class="underline underline-offset-4 hover:text-ocean-700">{link.footerLabel}</a>
+    ))
+  }
+</nav>
