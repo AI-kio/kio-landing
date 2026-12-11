@@ -1,0 +1,76 @@
+---
+import CompanyIdentity from "../components/CompanyIdentity.astro";
+import LegalLinks from "../components/LegalLinks.astro";
+import { brandProfile } from "../config/brand";
+import { legalPagesUpdatedOn } from "../data/legal-pages";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  /** Título visível da página, sem o nome da marca. */
+  heading: string;
+  pageDescription: string;
+}
+
+const { heading, pageDescription } = Astro.props;
+const currentYear: number = new Date().getFullYear();
+---
+
+<BaseLayout pageTitle={`${heading} | ${brandProfile.displayName}`} pageDescription={pageDescription}>
+  <!-- global.css trava a rolagem do body por causa do carrossel; aqui a rolagem fica neste contêiner. -->
+  <div class="h-dvh overflow-y-auto bg-gradient-to-b from-ocean-50 to-sand-100 px-6 sm:px-12">
+    <header class="mx-auto flex w-full max-w-3xl items-center py-6">
+      <a
+        href="/"
+        aria-label={`${brandProfile.displayName}: voltar ao início`}
+        class="flex min-h-11 items-center gap-2.5 rounded-full border border-slate-200/70 bg-white/85 px-4 py-2 shadow-sm transition-all hover:shadow-md"
+      >
+        <span class="size-2.5 rounded-full bg-ocean-600"></span>
+        <span class="font-display text-lg font-bold tracking-tight text-slate-900">{brandProfile.displayName}</span>
+      </a>
+    </header>
+
+    <main id="conteudo" class="mx-auto w-full max-w-3xl rounded-2xl bg-white/80 px-6 py-10 shadow-sm sm:px-10">
+      <h1 class="font-display text-3xl leading-tight font-bold tracking-tight text-slate-900 sm:text-4xl">{heading}</h1>
+      <p class="mt-2 text-sm text-slate-600">Atualizado em {legalPagesUpdatedOn}</p>
+      <div class="legal-text mt-8 text-base leading-relaxed text-slate-700">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="mx-auto flex w-full max-w-3xl flex-col items-center gap-2 py-8 text-xs text-slate-600 sm:items-start">
+      <LegalLinks />
+      <p>© {currentYear} {brandProfile.displayName}</p>
+      <CompanyIdentity />
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-text :global(h2) {
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-slate-900);
+  }
+
+  .legal-text :global(p),
+  .legal-text :global(ul) {
+    margin-top: 0.75rem;
+  }
+
+  .legal-text :global(ul) {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+
+  .legal-text :global(li + li) {
+    margin-top: 0.375rem;
+  }
+
+  .legal-text :global(a) {
+    color: var(--color-ocean-700);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

@@ -42,7 +42,8 @@ export const brandProfile: BrandProfile = {
     "Oi! Vi a página da KIO e quero conversar sobre um processo da minha empresa.",
   // Preencher quando o bot estiver na VPS (rota /web/chat liberada para o domínio da LP).
   demoChatApiUrl: "",
-  contactEmail: "",
+  // Confirmado pelo Chida em 2026-12-11; é o contato das páginas legais (Meta).
+  contactEmail: "kiotechnologyy@gmail.com",
   siteUrl: "https://kiotechnology.com.br",
   // A Meta rejeitou a verificação da empresa em 2026-12-04; o site só mostrava a
   // marca, sem nada que o ligasse ao CNPJ. Manter igual ao cadastro da Receita.

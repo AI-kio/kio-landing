@@ -1,0 +1,74 @@
+---
+import { brandProfile } from "../config/brand";
+import LegalPageLayout from "../layouts/LegalPageLayout.astro";
+
+const { registeredName, cnpj, registeredAddress } = brandProfile.legalEntity;
+const brand: string = brandProfile.displayName;
+const email: string = brandProfile.contactEmail;
+// Conteúdo do brief de 2026-12-11 (Tech Provider da Meta): declarar só o que o Vau faz hoje.
+---
+
+<LegalPageLayout
+  heading="Política de Privacidade"
+  pageDescription={`Como a ${brand} trata os dados pessoais de quem conversa com o Vau, o assistente de agendamento no WhatsApp.`}
+>
+  <h2>Quem somos</h2>
+  <p>
+    A {brand} é a marca de {registeredName}, CNPJ {cnpj}, com sede em {registeredAddress}. Para qualquer assunto sobre
+    privacidade e dados pessoais, escreva para <a href={`mailto:${email}`}>{email}</a>.
+  </p>
+
+  <h2>O que é o Vau</h2>
+  <p>
+    O Vau é um assistente de agendamento no WhatsApp para clínicas e consultórios. Ele conversa com pacientes e clientes
+    da clínica para marcar, remarcar e confirmar horários.
+  </p>
+
+  <h2>Quem decide sobre os dados</h2>
+  <p>
+    A clínica que contrata o Vau é a controladora dos dados, nos termos da Lei Geral de Proteção de Dados (LGPD). A
+    {brand} é operadora: trata os dados apenas em nome da clínica, para atendimento e agendamento, e não os usa para
+    nenhuma outra finalidade.
+  </p>
+
+  <h2>Quais dados tratamos</h2>
+  <ul>
+    <li>Nome e número de telefone de quem conversa com o Vau.</li>
+    <li>Serviço e horário agendados.</li>
+    <li>
+      Texto das mensagens da conversa de agendamento. Mensagens de áudio são transcritas em texto; o áudio em si não é
+      guardado.
+    </li>
+  </ul>
+
+  <h2>Com quem compartilhamos</h2>
+  <p>Para prestar o serviço, usamos estes fornecedores (suboperadores):</p>
+  <ul>
+    <li>Meta, pelo WhatsApp, que é o canal da conversa.</li>
+    <li>Anthropic, que fornece o modelo de inteligência artificial que conduz a conversa.</li>
+    <li>OpenAI, para transcrever áudios e gerar embeddings (representações numéricas de texto usadas na busca).</li>
+    <li>O provedor do servidor (VPS) onde o Vau roda.</li>
+    <li>Sentry e Grafana Cloud, para monitorar erros e o funcionamento do sistema, sem o conteúdo das mensagens.</li>
+  </ul>
+  <p>
+    Parte desses fornecedores trata dados fora do Brasil. Não vendemos dados pessoais e não os compartilhamos para
+    publicidade.
+  </p>
+
+  <h2>Por quanto tempo guardamos</h2>
+  <ul>
+    <li>Texto das conversas: até 180 dias.</li>
+    <li>Agendamentos: enquanto a clínica for cliente da {brand}.</li>
+    <li>Nas métricas de uso, o telefone fica guardado só como hash (um código derivado do número), nunca o número em si.</li>
+  </ul>
+
+  <h2>Seus direitos</h2>
+  <p>
+    Pela LGPD, você pode pedir acesso, correção e exclusão dos seus dados. Faça o pedido à clínica com quem você
+    conversou ou diretamente à {brand}, pelo e-mail <a href={`mailto:${email}`}>{email}</a>. Para apagar seus dados,
+    veja também as <a href="/exclusao-de-dados">instruções de exclusão de dados</a>.
+  </p>
+
+  <h2>Mudanças nesta política</h2>
+  <p>Quando esta política mudar, a data de atualização no topo da página também muda.</p>
+</LegalPageLayout>
